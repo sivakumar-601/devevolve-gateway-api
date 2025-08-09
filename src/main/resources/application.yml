@@ -1,0 +1,38 @@
+server:
+  port: 9090 # Gateway port
+
+# this below way is for when there is no service discory
+#spring:
+#  application:
+#    name: gatewaypract  
+#  cloud:
+#      routes:
+#        - id: answerservice
+#          uri: http://localhost:8081   # Target service base URL
+#          predicates:
+#            - Path=/answerService/**           # Match incoming requests (if given url contains /answerService then this route will be used)
+#          filters:
+#            - StripPrefix=0             
+# Remove "/users" before forwarding (this is somethign like not removing anything from url)
+##example if my url contains /answerService/userController/getId : now this url contains /answerService so this route will be used
+## in the filters if we mention StripPrefix = 1 then first part will be removed befored re-directing so then it will be /userController/getId 
+## will be the actual one to hit
+
+spring:
+  application:
+    name: gatewaypract
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true   # Optional, makes service IDs lowercase
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+      prefer-ip-address: true
+      ip-address: 127.0.0.1
+      hostname: localhost
